@@ -30,9 +30,9 @@
         {
             lbTitle = new Label();
             panelPilas = new Panel();
-            panelPila3 = new Panel();
-            panelPila2 = new Panel();
             panelPila1 = new Panel();
+            panelPila2 = new Panel();
+            panelPila3 = new Panel();
             btnReboot = new Button();
             txtDiskNumber = new TextBox();
             lbMovements = new Label();
@@ -53,29 +53,29 @@
             // panelPilas
             // 
             panelPilas.BackColor = SystemColors.Control;
-            panelPilas.Controls.Add(panelPila3);
-            panelPilas.Controls.Add(panelPila2);
             panelPilas.Controls.Add(panelPila1);
+            panelPilas.Controls.Add(panelPila2);
+            panelPilas.Controls.Add(panelPila3);
             panelPilas.Location = new Point(23, 105);
             panelPilas.Margin = new Padding(3, 4, 3, 4);
             panelPilas.Name = "panelPilas";
             panelPilas.Size = new Size(869, 479);
             panelPilas.TabIndex = 1;
             // 
-            // panelPila3
+            // panelPila1
             // 
-            panelPila3.BackColor = SystemColors.ActiveBorder;
-            panelPila3.Cursor = Cursors.Hand;
-            panelPila3.Location = new Point(590, 27);
-            panelPila3.Margin = new Padding(3, 4, 3, 4);
-            panelPila3.Name = "panelPila3";
-            panelPila3.Size = new Size(258, 425);
-            panelPila3.TabIndex = 2;
-            panelPila3.Click += panelPila_Click;
+            panelPila1.BackColor = Color.White;
+            panelPila1.Cursor = Cursors.Hand;
+            panelPila1.Location = new Point(23, 27);
+            panelPila1.Margin = new Padding(3, 4, 3, 4);
+            panelPila1.Name = "panelPila1";
+            panelPila1.Size = new Size(258, 425);
+            panelPila1.TabIndex = 0;
+            panelPila1.Click += panelPila_Click;
             // 
             // panelPila2
             // 
-            panelPila2.BackColor = SystemColors.ActiveBorder;
+            panelPila2.BackColor = Color.White;
             panelPila2.Cursor = Cursors.Hand;
             panelPila2.Location = new Point(305, 27);
             panelPila2.Margin = new Padding(3, 4, 3, 4);
@@ -84,16 +84,16 @@
             panelPila2.TabIndex = 1;
             panelPila2.Click += panelPila_Click;
             // 
-            // panelPila1
+            // panelPila3
             // 
-            panelPila1.BackColor = SystemColors.ActiveBorder;
-            panelPila1.Cursor = Cursors.Hand;
-            panelPila1.Location = new Point(23, 27);
-            panelPila1.Margin = new Padding(3, 4, 3, 4);
-            panelPila1.Name = "panelPila1";
-            panelPila1.Size = new Size(258, 425);
-            panelPila1.TabIndex = 0;
-            panelPila1.Click += panelPila_Click;
+            panelPila3.BackColor = Color.White;
+            panelPila3.Cursor = Cursors.Hand;
+            panelPila3.Location = new Point(590, 27);
+            panelPila3.Margin = new Padding(3, 4, 3, 4);
+            panelPila3.Name = "panelPila3";
+            panelPila3.Size = new Size(258, 425);
+            panelPila3.TabIndex = 2;
+            panelPila3.Click += panelPila_Click;
             // 
             // btnReboot
             // 

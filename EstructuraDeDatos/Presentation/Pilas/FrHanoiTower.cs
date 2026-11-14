@@ -16,8 +16,9 @@ namespace EstructuraDeDatos.Presentation.Pilas
         private Pila<Disk> _pila1;
         private Pila<Disk> _pila2;
         private Pila<Disk> _pila3;
-        private Pila<Disk> _current;
+        private Pila<Disk> _origin;
         private int _diskNumber;
+        private int _movement;
 
         public FrHanoiTower()
         {
@@ -38,6 +39,9 @@ namespace EstructuraDeDatos.Presentation.Pilas
             Tool.resizeHeightControls(panelPilas, panelPila3, 20);
 
             resizeHorizontalControls(panelPilas, 20);
+
+            SetDiskSize();
+            Refresh();
         }
 
         //Mirar si lo agrego al tool o lo dejo aqui
@@ -74,21 +78,42 @@ namespace EstructuraDeDatos.Presentation.Pilas
             }
         }
 
+        private void CheckGame()
+        {
+            if (_pila2.Count == _diskNumber || _pila3.Count == _diskNumber)
+            {
+                MessageBox.Show($"Ganaste!! realizaste {_movement} movimientos");
+                Restart();
+            }
+        }
+
+        private void Refresh()
+        {
+            SetLocation(panelPila1, _pila1);
+            SetLocation(panelPila2, _pila2);
+            SetLocation(panelPila3, _pila3);
+            lbMovements.Text = $"Cantidad de Movimientos {_movement}";
+        }
+
         private void SetLocation(Panel panel, Pila<Disk> pila)
         {
             panel.Controls.Clear();
 
-            int positionY = 0;
-            int positionX = 0;
-
-            foreach (Disk disk in pila)
+            if (!pila.IsEmpty)
             {
-                positionX = (panel.Width - disk.PanelDisk.Width) / 2;
-                disk.SetLocation(positionX, positionY);
-                positionY += disk.PanelDisk.Height;
-                panel.Controls.Add(disk.PanelDisk);
+                int positionY = panel.Height - pila.Peek().PanelDisk.Height * pila.Count;
+                int positionX = 0;
+
+                foreach (Disk disk in pila)
+                {
+                    positionX = (panel.Width - disk.PanelDisk.Width) / 2;
+                    disk.SetLocation(positionX, positionY);
+                    positionY += disk.PanelDisk.Height;
+                    panel.Controls.Add(disk.PanelDisk);
+                }
             }
         }
+
 
         private void Restart()
         {
@@ -96,6 +121,7 @@ namespace EstructuraDeDatos.Presentation.Pilas
             _pila1.Clear();
             _pila2.Clear();
             _pila3.Clear();
+            _movement = 0;
 
             Random random = new Random();
             int r, g, b;
@@ -110,9 +136,7 @@ namespace EstructuraDeDatos.Presentation.Pilas
             }
 
             SetDiskSize();
-            SetLocation(panelPila1, _pila1);
-            SetLocation(panelPila2, _pila2);
-            SetLocation(panelPila3, _pila3);
+            Refresh();
         }
 
         private void btnReboot_Click(object sender, EventArgs e)
@@ -126,9 +150,63 @@ namespace EstructuraDeDatos.Presentation.Pilas
                 MessageBox.Show("Ingrese un numero valido");
             }
         }
+
+        private Pila<Disk> GetPila(Panel panel)
+        {
+            switch(panel.Name) { 
+                case "panelPila1":
+                    return _pila1;
+                case "panelPila2":
+                    return _pila2;
+                case "panelPila3":
+                    return _pila3;
+            }
+
+            return null;
+        }
+
+        private void RemoveBackColor ()
+        {
+            panelPila1.BackColor = Color.White;
+            panelPila2.BackColor = Color.White;
+            panelPila3.BackColor = Color.White;
+        }
+
         private void panelPila_Click(object sender, EventArgs e)
         {
+            Panel panel = (Panel)sender;
 
+            if (_origin == null)
+            {
+                _origin = GetPila(panel);
+
+                panel.BackColor = Color.Gray;
+
+                if (_origin.IsEmpty)
+                {
+                    _origin = null;
+                    RemoveBackColor();
+                }
+            } else
+            {
+                Pila<Disk> destino = GetPila(panel);
+
+                if (destino.IsEmpty || _origin.Peek().DiskNumber < destino.Peek().DiskNumber)
+                {
+                    Disk discoAMover = _origin.Pop();
+                    destino.Push(discoAMover);
+                    _movement++;
+                    Refresh();
+                    CheckGame();
+                } else
+                {
+                    MessageBox.Show("Movimiento invalido");
+                }
+
+                _origin = null;
+                RemoveBackColor();
+            }
+            
         }
     }
 }
