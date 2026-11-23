@@ -128,3 +128,4 @@ C:\Users\WinterOS\Documents\VSCODE\UPC\Clases\GRUPO A\EstructuraDatosGrupoA\Estr
 C:\Users\WinterOS\Documents\VSCODE\UPC\Clases\GRUPO A\EstructuraDatosGrupoA\EstructuraDeDatos\obj\Debug\net10.0-windows\EstructuraDeDatos.genruntimeconfig.cache
 C:\Users\WinterOS\Documents\VSCODE\UPC\Clases\GRUPO A\EstructuraDatosGrupoA\EstructuraDeDatos\obj\Debug\net10.0-windows\ref\EstructuraDeDatos.dll
 C:\Users\WinterOS\Documents\VSCODE\UPC\Clases\GRUPO A\EstructuraDatosGrupoA\EstructuraDeDatos\obj\Debug\net10.0-windows\Estructu.BB181E59.Up2Date
+C:\Users\WinterOS\Documents\VSCODE\UPC\Clases\GRUPO A\EstructuraDatosGrupoA\EstructuraDeDatos\obj\Debug\net10.0-windows\EstructuraDeDatos.Presentation.Cola.FrCola.resources
