@@ -52,10 +52,10 @@ namespace EstructuraDeDatos.Infraestructure
             //        return data;
             //    }
             //}
-            _cache.FirstOrDefault(
+            
+            return _cache.FirstOrDefault(
                 (T data) => data.Id.Equals(id)
             );
-            return null;
             //return _cache.FirstOrDefault(d => d.Id.Equals(id));
         }
 

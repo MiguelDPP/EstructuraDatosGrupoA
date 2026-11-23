@@ -40,6 +40,9 @@
             label6 = new Label();
             gbCola = new GroupBox();
             tableTurnos = new DataGridView();
+            Turno = new DataGridViewTextBoxColumn();
+            Documento = new DataGridViewTextBoxColumn();
+            Nombre = new DataGridViewTextBoxColumn();
             gbAtencion = new GroupBox();
             label11 = new Label();
             btnNext = new Button();
@@ -140,9 +143,9 @@
             label8.AutoSize = true;
             label8.Location = new Point(17, 100);
             label8.Name = "label8";
-            label8.Size = new Size(165, 20);
+            label8.Size = new Size(116, 20);
             label8.TabIndex = 8;
-            label8.Text = "Ultimo turno asignado: ";
+            label8.Text = "Siguiente Turno:";
             // 
             // label7
             // 
@@ -173,13 +176,41 @@
             // 
             // tableTurnos
             // 
+            tableTurnos.AllowUserToAddRows = false;
+            tableTurnos.AllowUserToDeleteRows = false;
             tableTurnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            tableTurnos.Columns.AddRange(new DataGridViewColumn[] { Turno, Documento, Nombre });
             tableTurnos.Dock = DockStyle.Fill;
             tableTurnos.Location = new Point(3, 23);
             tableTurnos.Name = "tableTurnos";
+            tableTurnos.ReadOnly = true;
             tableTurnos.RowHeadersWidth = 51;
             tableTurnos.Size = new Size(459, 231);
             tableTurnos.TabIndex = 0;
+            // 
+            // Turno
+            // 
+            Turno.HeaderText = "Turno";
+            Turno.MinimumWidth = 6;
+            Turno.Name = "Turno";
+            Turno.ReadOnly = true;
+            Turno.Width = 125;
+            // 
+            // Documento
+            // 
+            Documento.HeaderText = "Documento";
+            Documento.MinimumWidth = 6;
+            Documento.Name = "Documento";
+            Documento.ReadOnly = true;
+            Documento.Width = 125;
+            // 
+            // Nombre
+            // 
+            Nombre.HeaderText = "Nombre";
+            Nombre.MinimumWidth = 6;
+            Nombre.Name = "Nombre";
+            Nombre.ReadOnly = true;
+            Nombre.Width = 125;
             // 
             // gbAtencion
             // 
@@ -211,6 +242,7 @@
             btnNext.TabIndex = 3;
             btnNext.Text = "Siguiente Turno";
             btnNext.UseVisualStyleBackColor = true;
+            btnNext.Click += btnNext_Click;
             // 
             // lblTurnoId
             // 
@@ -278,6 +310,7 @@
             btnAdd.TabIndex = 0;
             btnAdd.Text = "Agregar Turno";
             btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
             // 
             // FrCola
             // 
@@ -286,6 +319,9 @@
             ClientSize = new Size(917, 495);
             Controls.Add(panel2);
             Controls.Add(panel1);
+            MaximizeBox = false;
+            MaximumSize = new Size(935, 542);
+            MinimumSize = new Size(935, 542);
             Name = "FrCola";
             Text = "FrCola";
             panel1.ResumeLayout(false);
@@ -327,5 +363,8 @@
         private Button btnNext;
         private Label lblTurnoId;
         private Label label12;
+        private DataGridViewTextBoxColumn Turno;
+        private DataGridViewTextBoxColumn Documento;
+        private DataGridViewTextBoxColumn Nombre;
     }
 }
