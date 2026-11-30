@@ -18,7 +18,7 @@ namespace EstructuraDeDatos.DynamicStructure
         }
     }
 
-    public class Paginator<T> where T : class
+    public class Paginator<T>
     {
         public T Data { get; set; }
         public int Page { get; set; }
@@ -32,7 +32,7 @@ namespace EstructuraDeDatos.DynamicStructure
         }
     }
 
-    public class Lista<T>:IEnumerable<T>, IListOperation<T> where T: class
+    public class Lista<T>:IEnumerable<T>, IListOperation<T>
     {
         private Node<T> Head { get; set; }
         private Node<T> Last { get; set; }
@@ -173,7 +173,7 @@ namespace EstructuraDeDatos.DynamicStructure
         {
             if (position < 0 || position >= Count)
             {
-                return null;
+                return default;
             }
 
             Node<T> temp = Head;
@@ -191,7 +191,7 @@ namespace EstructuraDeDatos.DynamicStructure
                 return;
             }
 
-            if (Head.Data == data)
+            if (Head.Data.Equals(data))
             {
                 Head = Head.Next;
                 if (IsEmpty)
@@ -206,7 +206,7 @@ namespace EstructuraDeDatos.DynamicStructure
             else
             {
                 Node<T> tempo = Head;
-                while (tempo.Next != null && tempo.Next.Data != data)
+                while (tempo.Next != null && !tempo.Next.Data.Equals(data))
                 {
                     tempo = tempo.Next;
                 }
@@ -270,7 +270,7 @@ namespace EstructuraDeDatos.DynamicStructure
                 temp = temp.Next;
             }
 
-            return null;
+            return default;
         }
 
         public int FindIndex(Predicate<T> check)
